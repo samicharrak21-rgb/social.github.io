@@ -1,0 +1,168 @@
+<!DOCTYPE html> 
+<html lang="ar" dir="rtl"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>samicharrak21</title> 
+    <script src="https://cdn.tailwindcss.com"></script> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"> 
+    <style> 
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap'); 
+        body { font-family: 'Cairo', sans-serif; } 
+
+        .reel-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); 
+            gap: 20px; 
+        } 
+
+        @media (max-width: 768px) { 
+            .reel-grid { 
+                display: flex; 
+                overflow-x: auto; 
+                gap: 16px; 
+                padding-bottom: 10px; 
+            } 
+            .video-container { 
+                width: 240px; 
+                flex-shrink: 0; 
+            } 
+        } 
+         
+        .video-container { 
+            background: #111; 
+            border-radius: 16px; 
+            overflow: hidden; 
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5); 
+            aspect-ratio: 9 / 16;   /* هذا هو السر: جعل الفيديو طولي */
+        } 
+
+        .video-container video { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            background: #000; 
+        } 
+
+        /* Light Mode */ 
+        body.light { 
+            background-color: #f8fafc; 
+            color: #0f172a; 
+        } 
+        body.light .bg-black { background-color: #ffffff; border-color: #e2e8f0; } 
+        body.light .bg-zinc-900 { background-color: #f1f5f9; } 
+        body.light .text-white { color: #0f172a; } 
+        body.light .text-zinc-400 { color: #64748b; } 
+        body.light .video-container { background: #ffffff; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); } 
+    </style>
+</head> 
+<body class="bg-zinc-950 text-white transition-colors">
+    <!-- Header --> 
+    <header class="bg-black py-5 border-b border-white/10 sticky top-0 z-50"> 
+        <div class="max-w-6xl mx-auto px-6 flex items-center justify-between"> 
+            <div class="flex items-center gap-4"> 
+                <img src="https://i.ibb.co/tTPcDHW4/553495465-17859491163506495-1535949731710281375-n.jpg" 
+                     alt="Goku" class="w-11 h-11 rounded-2xl object-cover border-2 border-emerald-400"> 
+                <h1 class="text-3xl font-bold tracking-tight">samicharrak21</h1> 
+            </div> 
+             
+            <button id="modeToggle" 
+                    class="w-11 h-11 flex items-center justify-center bg-zinc-800 hover:bg-zinc-700 rounded-2xl transition-colors text-xl"> 
+                <i class="fa-solid fa-moon"></i> 
+            </button> 
+        </div> 
+    </header>
+    
+    <div class="max-w-6xl mx-auto px-6 py-8">
+        <!-- Profile Bio --> 
+        <div class="text-center mb-12"> 
+            <div class="w-32 h-32 mx-auto rounded-3xl overflow-hidden border-4 border-emerald-500 shadow-2xl mb-5"> 
+                <img src="https://i.ibb.co/tTPcDHW4/553495465-17859491163506495-1535949731710281375-n.jpg" 
+                     alt="samicharrak21" class="w-full h-full object-cover"> 
+            </div> 
+            <h2 class="text-4xl font-bold mb-2">samicharrak21</h2> 
+            <p class="text-xl text-emerald-400 font-medium"> 
+                أذكر الله | لا تنسونا من صالح دعائكم 
+            </p> 
+            <p class="text-zinc-400 mt-3 text-base"> 
+                seek to see not to be seen 
+            </p> 
+        </div>
+        
+        <!-- Social Links --> 
+        <section class="mb-16"> 
+            <h2 class="text-3xl font-semibold mb-8 text-center">تابعني على</h2> 
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6"> 
+                <a href="https://www.instagram.com/s.xqg" target="_blank" class="group bg-zinc-900 hover:bg-zinc-800 border border-white/10 rounded-3xl p-8 text-center transition hover:border-pink-500"> 
+                    <i class="fa-brands fa-instagram text-5xl text-pink-500 mb-4"></i> 
+                    <p class="font-semibold text-xl">إنستغرام</p> 
+                </a> 
+                <a href="https://x.com/samicharrak21" target="_blank" class="group bg-zinc-900 hover:bg-zinc-800 border border-white/10 rounded-3xl p-8 text-center transition hover:border-white"> 
+                    <i class="fa-brands fa-x-twitter text-5xl mb-4"></i> 
+                    <p class="font-semibold text-xl">إكس</p> 
+                </a> 
+                <a href="https://www.tiktok.com/@samicharrak_" target="_blank" class="group bg-zinc-900 hover:bg-zinc-800 border border-white/10 rounded-3xl p-8 text-center transition hover:border-white"> 
+                    <i class="fa-brands fa-tiktok text-5xl mb-4"></i> 
+                    <p class="font-semibold text-xl">تيك توك</p> 
+                </a> 
+                <a href="https://discord.gg/vmeqWsy5" target="_blank" class="group bg-zinc-900 hover:bg-zinc-800 border border-white/10 rounded-3xl p-8 text-center transition hover:border-indigo-400"> 
+                    <i class="fa-brands fa-discord text-5xl text-indigo-400 mb-4"></i> 
+                    <p class="font-semibold text-xl">ديسكورد</p> 
+                </a> 
+                <a href="https://github.com/samicharrak-stack" target="_blank" 
+                   class="group bg-zinc-900 hover:bg-zinc-800 border border-white/10 rounded-3xl p-8 text-center transition hover:border-white col-span-2 md:col-span-1"> 
+                    <i class="fa-brands fa-github text-5xl mb-4"></i> 
+                    <p class="font-semibold text-xl">GitHub</p> 
+                </a> 
+            </div> 
+        </section>
+        
+        <!-- Videos Section -->
+        <section> 
+            <h2 class="text-3xl font-semibold mb-10 flex items-center gap-3"> 
+                <i class="fa-solid fa-film text-emerald-400"></i> 
+                من بعض اعمالي 
+            </h2> 
+             
+            <div class="reel-grid"> 
+                <div class="video-container">
+                    <video src="https://image2url.com/r2/default/videos/1775574113508-ea9cf05a-26d2-497b-ab77-accc59832c32.mp4" 
+                           controls autoplay loop muted playsinline></video>
+                </div> 
+                
+                <div class="video-container">
+                    <video src="https://image2url.com/r2/default/videos/1775574174959-06a07a66-8be7-478b-b512-b911071a001a.mp4" 
+                           controls autoplay loop muted playsinline></video>
+                </div> 
+                
+                <div class="video-container">
+                    <video src="https://image2url.com/r2/default/videos/1775574233333-f26cf3e0-f629-4d61-84ea-c6333c1fc476.mp4" 
+                           controls autoplay loop muted playsinline></video>
+                </div> 
+                
+                <div class="video-container">
+                    <video src="https://image2url.com/r2/default/videos/1775574249627-c5724511-7f7a-48f0-ae61-bac64a1a9928.mp4" 
+                           controls autoplay loop muted playsinline></video>
+                </div> 
+            </div> 
+        </section>
+    </div>
+    
+    <footer class="bg-black py-12 border-t border-white/10 text-center text-zinc-400"> 
+        <p>© 2026 samicharrak21 • جميع الحقوق محفوظة</p> 
+    </footer>
+    
+    <script> 
+        const toggle = document.getElementById('modeToggle'); 
+        const body = document.body;
+        toggle.addEventListener('click', () => { 
+            body.classList.toggle('light'); 
+            if (body.classList.contains('light')) { 
+                toggle.innerHTML = '<i class="fa-solid fa-sun"></i>'; 
+            } else { 
+                toggle.innerHTML = '<i class="fa-solid fa-moon"></i>'; 
+            } 
+        }); 
+    </script>
+</body> 
+</html>
